@@ -83,7 +83,7 @@
     "Power BI"
   ],
   "not_in_profile": [
-    "Tableau",
+    "Tableau(?! de bord)",
     "dbt",
     "Kubernetes",
     "Spark",
