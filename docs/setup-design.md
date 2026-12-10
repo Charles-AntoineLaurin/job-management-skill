@@ -1,6 +1,6 @@
 # Conception : `job-setup` (skill de mise en place, D6)
 
-Statut : brouillon v1, questions de la v0 tranchées. Branche : `needs-evaluation`. Dépend de `docs/needs.md` (décisions D1 à D12).
+Statut : brouillon v1, questions de la v0 tranchées. Branche : `needs-evaluation`. Dépend de `docs/needs.md` (décisions D1 à D20) et de `GLOSSARY.md`.
 
 ## 1. Rôle
 
@@ -21,6 +21,7 @@ Principes :
 | Configuration existante | lecture de `memory/config.md` | Passer en mode « mise à jour » |
 | Connecteurs disponibles | outils présents (Gmail, Drive, Docs, Sheets, Calendar) | Proposer le suivi et les brouillons |
 | Rendu de documents | outil de conversion Word → PDF disponible ? | Validation visuelle (D12) |
+| Connecteur Indeed | présent parmi les outils ? | Activer la source d'offres de `job-discovery` (D17) ; sinon guider la personne pour l'ajouter ou se limiter aux liens collés |
 | Langue de l'utilisateur | langue de ses messages | Langue par défaut |
 | `.gitignore` | `memory/` et `out/` ignorés ? | Garde-fou données personnelles |
 
@@ -33,8 +34,8 @@ Si `.gitignore` n'ignore pas `memory/` et `out/` en mode A, l'agent le signale e
 **Q1. Langue.** « Je travaille en <langue détectée>. Les CV et messages suivent la langue de l'offre ou du destinataire. Ça te convient ? »
 Recommandé : oui. Enregistre : langue de travail, règle de langue des documents.
 
-**Q2. Objectif.** « Qu'est-ce que tu veux accomplir ? » Choix multiples : postuler à des offres, contacter des gens (réseautage), autre (décrire).
-Effet : active les playbooks correspondants. « Autre » déclenche des questions de précision : quelle est la cible, que doit-on envoyer, à qui.
+**Q2. Objectif.** « Qu'est-ce que tu veux accomplir ? » Choix multiples, tous liés à l'emploi (D13) : postuler à des offres, contacter des personnes (réseautage), candidature spontanée.
+Effet : active les modules correspondants. Un objectif hors emploi est signalé comme hors portée.
 
 **Q3. Domaine et ciblage.** Trois questions groupées, une réponse recommandée à chacune quand elle se déduit du gabarit ou du contexte :
 - champ d'expertise ou domaine visé ;
@@ -55,14 +56,15 @@ Effet : analyse du gabarit (D12), production de la **carte du gabarit** montrée
 | Garde-fous | Rien n'est envoyé sans validation ; messages préparés à coller (D1, D2) |
 | Informations à ne **jamais** enregistrer | Aucune ; la question est posée une fois, explicitement |
 | Planification | Désactivée ; voir section 4 |
+| Source d'offres | Connecteur Indeed si présent ; liens collés sinon |
 
 ## 4. Planification (D9)
 
 Un plugin ne peut pas livrer de tâche planifiée (voir `needs.md`, section 9). Le skill de mise en place :
 1. demande si la personne veut une recherche récurrente (défaut : non) ;
-2. si oui, demande la fréquence (recommandé : quotidienne) et les sources d'offres publiques ;
+2. si oui, vérifie que le connecteur Indeed est configuré (D17) et demande la fréquence (recommandé : quotidienne) ;
 3. rédige le texte de la tâche et **guide** l'utilisateur pour la créer dans Claude Desktop, avec le dossier de travail comme dossier de la tâche ;
-4. rappelle les limites : l'application doit être ouverte et l'ordinateur éveillé ; la tâche ne fait que lire des offres publiques et préparer des brouillons, jamais envoyer.
+4. rappelle les limites : l'application doit être ouverte et l'ordinateur éveillé ; la tâche lance `job-discovery` puis `cv-tailor` pour les cotes 1 et 2, prépare des brouillons et n'envoie jamais rien (ADR 0001). Aucune question n'est posée en mode planifié.
 
 ## 5. Ce qui est enregistré, et où
 
@@ -90,7 +92,8 @@ La mise en place doit rester courte. L'apprentissage du parcours (emplois, forma
 - Gabarit inutilisable : signalé, alternative proposée.
 - Aucun connecteur : tout fonctionne en local.
 - Mode A sans `.gitignore` : bloquant tant que non corrigé.
-- Objectif « autre » : l'agent pose des questions de précision au lieu de supposer.
+- Objectif hors emploi : signalé comme hors portée, sans improviser.
+- Connecteur Indeed absent : la personne est guidée, ou la découverte se limite aux liens collés.
 - La personne refuse de répondre à une question optionnelle : la valeur par défaut est utilisée.
 
 ## 8. Décisions

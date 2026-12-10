@@ -1,6 +1,6 @@
 # Conception : `cv-tailor` (adaptation du CV à une offre)
 
-Statut : brouillon v1, questions de la v0 tranchées. Branche : `needs-evaluation`. Priorité 2 du projet. Dépend de `needs.md` (D1, D3, D4, D12), `setup-design.md` et `profile-interview-design.md`.
+Statut : brouillon v1, questions de la v0 tranchées. Branche : `needs-evaluation`. Priorité 2 du projet. Dépend de `needs.md` (D1 à D20), `GLOSSARY.md`, `setup-design.md` et `profile-interview-design.md`.
 
 ## 1. Rôle
 
@@ -23,7 +23,7 @@ Statut : brouillon v1, questions de la v0 tranchées. Branche : `needs-evaluatio
 2. **Langue.** Le CV suit la langue de l'offre (D4).
 3. **Analyser l'offre.** Exigences obligatoires et souhaitées, mots-clés, niveau, contexte de l'employeur. Relever les **bloqueurs** dès ce stade (autorisation de travail, certification obligatoire, années d'expérience nettement supérieures) et les signaler *avant* de dépenser l'effort.
 4. **Tableau de correspondance.** Exigence → preuves (identifiants R) → force (forte, partielle, aucune). Les lacunes sont listées.
-5. **Cote** selon les critères de `job-setup` (1 excellent, 2 bon, 3 moyen, écarté), avec la raison.
+5. **Cote** : reprendre la cote préliminaire de `job-discovery` quand elle existe, la confirmer ou la corriger selon l'analyse détaillée (critères de `job-setup` : 1 excellent, 2 bon, 3 moyen, écarté), avec la raison.
 6. **Questions.** Si une lacune pourrait être comblée par quelque chose d'absent de la base, l'agent le demande. Une réponse positive est renvoyée à `profile-interview` pour confirmation et enregistrement : **rien n'entre dans le CV sans passer par la base**.
 7. **Sélection et ordre** des réalisations les plus pertinentes, dans la limite de pages de la carte du gabarit.
 8. **Rédaction.** Adapter le vocabulaire de l'offre seulement quand la personne a *réellement* la chose décrite. Un terme voisin n'est pas un équivalent : l'agent demande au lieu d'assimiler. Respecter la voix (`voice.md`).
@@ -31,7 +31,7 @@ Statut : brouillon v1, questions de la v0 tranchées. Branche : `needs-evaluatio
 10. **Traçabilité.** Fichier `trace.md` : chaque puce ou phrase renvoie à un identifiant R. Une phrase sans identifiant bloque la livraison. Les chiffres du CV doivent correspondre à ceux de la base, avec leur nature (confirmé ou estimation).
 11. **Validation visuelle.** Rendu PDF, nombre de pages, débordements, mise en page. En cas de dépassement : retirer les réalisations les moins pertinentes, sans réduire la police sous le seuil de la carte.
 12. **Présenter à la personne** : cote, lacunes, différences avec le CV de base, questions restantes. Elle valide, corrige ou refuse.
-13. **Mettre à jour le suivi** : statut « prêt pour révision ». L'envoi, lui, est fait par la personne (D2).
+13. **Mettre à jour la file d'attente** : statut « prêt pour révision ». La soumission est faite par la personne, jamais par l'agent (D1, ADR 0001).
 
 ## 4. Sorties (`out/<AAAA-MM-JJ>_<employeur>_<poste>/`)
 
