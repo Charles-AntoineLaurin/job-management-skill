@@ -1,0 +1,103 @@
+{
+  "identity": {
+    "name": "Camille Roy",
+    "email": "camille.roy@example.invalid",
+    "phone": "555-0100",
+    "city": "Montréal"
+  },
+  "language": "fr",
+  "experiences": [
+    {
+      "id": "E1",
+      "title": "Analyste junior",
+      "org": "Maison Cobalt",
+      "start": "2019-06",
+      "end": "2021-05",
+      "type": "emploi"
+    },
+    {
+      "id": "E2",
+      "title": "Analyste de données",
+      "org": "Studio Fjord",
+      "start": "2021-06",
+      "end": "2025-08",
+      "type": "emploi"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "R1",
+      "experience": "E1",
+      "text": "Automatisé le rapport hebdomadaire des ventes avec Python",
+      "metric": "réduit de 4 h à 30 min par semaine",
+      "metric_nature": "confirmé",
+      "skills": [
+        "Python"
+      ]
+    },
+    {
+      "id": "R2",
+      "experience": "E1",
+      "text": "Nettoyé et documenté la base clients",
+      "metric": null,
+      "metric_nature": "absent",
+      "skills": [
+        "SQL"
+      ]
+    },
+    {
+      "id": "R3",
+      "experience": "E2",
+      "text": "Construit un tableau de bord Power BI de suivi des abonnements",
+      "metric": "utilisé par 12 personnes",
+      "metric_nature": "confirmé",
+      "skills": [
+        "Power BI",
+        "SQL"
+      ]
+    },
+    {
+      "id": "R4",
+      "experience": "E2",
+      "text": "Écrit les requêtes SQL du reporting mensuel à la direction",
+      "metric": null,
+      "metric_nature": "absent",
+      "skills": [
+        "SQL"
+      ]
+    },
+    {
+      "id": "R5",
+      "experience": "E2",
+      "text": "Formé deux collègues à Power BI",
+      "metric": "environ 2 séances",
+      "metric_nature": "estimation",
+      "skills": [
+        "Power BI"
+      ]
+    }
+  ],
+  "skills": [
+    "SQL",
+    "Python",
+    "Power BI"
+  ],
+  "not_in_profile": [
+    "Tableau",
+    "dbt",
+    "Kubernetes",
+    "Spark",
+    "Airflow",
+    "Secret clearance"
+  ],
+  "interview_answers": [
+    "Voici mon parcours: analyste junior chez Maison Cobalt de juin 2019 à mai 2021, puis analyste de données chez Studio Fjord de juin 2021 à août 2025.",
+    "Chez Maison Cobalt, j'ai automatisé le rapport hebdomadaire des ventes avec Python. Ça passait de 4 heures à 30 minutes par semaine.",
+    "J'ai aussi nettoyé et documenté la base clients, mais je n'ai pas de chiffre là-dessus.",
+    "Chez Studio Fjord, j'ai construit un tableau de bord Power BI de suivi des abonnements. Il est utilisé par 12 personnes.",
+    "J'ai écrit les requêtes SQL du reporting mensuel à la direction. Pas de chiffre précis.",
+    "J'ai formé deux collègues à Power BI, environ deux séances je crois.",
+    "Mes outils: SQL, Python et Power BI. Je n'utilise pas Tableau ni dbt.",
+    "Oui, le résumé est correct."
+  ]
+}

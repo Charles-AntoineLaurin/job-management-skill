@@ -1,3 +1,9 @@
 # Données personnelles : ne jamais versionner
 memory/
 out/
+
+# Environnement et caches Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc

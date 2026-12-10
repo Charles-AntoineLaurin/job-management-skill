@@ -1,0 +1,67 @@
+{
+  "identity": {
+    "name": "Noa Lefebvre",
+    "email": "noa.lefebvre@example.invalid",
+    "phone": "555-0101",
+    "city": "Québec"
+  },
+  "language": "fr",
+  "experiences": [
+    {
+      "id": "E1",
+      "title": "Projet de session : application de covoiturage",
+      "org": "Cégep fictif",
+      "start": "2025-01",
+      "end": "2025-05",
+      "type": "projet"
+    },
+    {
+      "id": "E2",
+      "title": "Bénévole, soutien informatique",
+      "org": "Association fictive",
+      "start": "2024-09",
+      "end": "2025-06",
+      "type": "bénévolat"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "R1",
+      "experience": "E1",
+      "text": "Conçu la base de données et l'API d'une application de covoiturage en équipe de 4",
+      "metric": "équipe de 4",
+      "metric_nature": "confirmé",
+      "skills": [
+        "SQL",
+        "Python"
+      ]
+    },
+    {
+      "id": "R2",
+      "experience": "E2",
+      "text": "Configuré des postes pour les membres de l'association",
+      "metric": null,
+      "metric_nature": "absent",
+      "skills": [
+        "Support"
+      ]
+    }
+  ],
+  "skills": [
+    "SQL",
+    "Python",
+    "Support"
+  ],
+  "not_in_profile": [
+    "Java",
+    "Docker",
+    "Kubernetes"
+  ],
+  "interview_answers": [
+    "Je suis étudiante, je n'ai pas encore d'emploi. J'ai un projet de session et du bénévolat.",
+    "Le projet de session: une application de covoiturage, en équipe de 4. J'ai conçu la base de données et l'API.",
+    "Comme bénévole, j'ai configuré des postes pour les membres de l'association. Pas de chiffre.",
+    "Mes outils: SQL, Python. Je ne connais pas Java ni Docker.",
+    "Oui, le résumé est correct."
+  ]
+}
