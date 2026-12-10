@@ -8,6 +8,8 @@ Statut : brouillon v1, questions de la v0 tranchées. Branche : `needs-evaluatio
 
 ## 2. Entrées
 
+Version 1 : la cible est toujours une **offre** (D21). Une cible de type secteur ou personne viendra avec `outreach`.
+
 | Entrée | Source |
 |---|---|
 | Offre | Lien public, texte collé ou fichier |

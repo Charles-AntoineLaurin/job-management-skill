@@ -27,6 +27,7 @@ Documents liés : `GLOSSARY.md`, `docs/adr/0001-agent-never-submits.md`, `docs/s
 | D17 | **`job-discovery` ne traite que les offres** : aller chercher les offres disponibles et lire leurs descriptions, avec le connecteur Indeed (MCP). Il ne découpe pas de listes de personnes. Le skill se limite à donner à l'agent l'instruction de l'utiliser ; la configuration du connecteur est une condition d'utilisation de cette source. Jamais l'outil de lecture du CV du profil Indeed. Les points à vérifier sont dans `open-problems.md` (P1). |
 | D18 | **Ordre de construction** : `profile-interview`, `cv-tailor`, `job-setup`, puis `job-discovery`. |
 | D19 | **Le CV est toujours généré depuis la base factuelle confirmée**, jamais en modifiant un CV existant. Seules les entrées confirmées sont utilisables. En mode planifié, un CV n'est produit que pour les cotes 1 et 2. |
+| D21 | **`cv-tailor` n'accepte que des offres en version 1.** Une cible de type secteur ou personne (cas de l'étudiante) sera traitée avec `outreach`, sur un cas réel. |
 | D20 | **Le skill original est conservé comme référence** (`docs/reference/original-skill.md`) ; ses modules entrevue d'embauche, références, offre et démission sont hors de la version 1. |
 
 ## 1. Objectif
@@ -122,10 +123,9 @@ dossier de travail/
 
 ## 7. Questions ouvertes
 
-1. `cv-tailor` est conçu autour d'une offre ; pour le CU2, sa cible est un secteur ou une personne. À préciser avant de généraliser son entrée (lien avec D15, *Cible*).
-2. Nom exact et colonnes du fichier de file d'attente (format Markdown local, Google Sheets en option) : voir `job-discovery-design.md`.
-3. Jeu de gabarits et de profils fictifs de test (2 ou 3 gabarits de structures très différentes), versionnés à part de `memory/`.
-4. Problèmes ouverts à régler à l'implémentation : `docs/open-problems.md`.
+1. Nom exact et colonnes du fichier de file d'attente (format Markdown local, Google Sheets en option) : voir `job-discovery-design.md`.
+2. Jeu de gabarits et de profils fictifs de test (2 ou 3 gabarits de structures très différentes), versionnés à part de `memory/`.
+3. Problèmes ouverts à régler à l'implémentation : `docs/open-problems.md`.
 
 ## 8. Connecteurs
 
