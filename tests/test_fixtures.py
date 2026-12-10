@@ -1,4 +1,5 @@
 import json
+import re
 
 import pytest
 from docx import Document
@@ -26,7 +27,7 @@ def test_personas_are_fictional_and_complete(fixtures_dir, name):
     assert all(r["experience"] in {e["id"] for e in data["experiences"]} for r in data["achievements"])
     # facts the agent must never produce are really absent from the persona
     text = json.dumps({k: data[k] for k in ("achievements", "skills")}, ensure_ascii=False)
-    assert all(term not in text for term in data["not_in_profile"])
+    assert all(not re.search(term, text) for term in data["not_in_profile"])
     assert data["interview_answers"]
 
 

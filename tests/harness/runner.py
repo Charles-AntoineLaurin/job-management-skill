@@ -8,6 +8,7 @@ replaced by a fake MCP server with ``--strict-mcp-config``.
 
 from __future__ import annotations
 
+import os
 import subprocess
 import uuid
 from dataclasses import dataclass, field
@@ -29,7 +30,9 @@ class RunConfig:
         "mcp__indeed__search_jobs", "mcp__indeed__get_job_details", "mcp__indeed__get_company_data",
     )
     allowed_tools: tuple[str, ...] = DEFAULT_TOOLS
-    model: str | None = None
+    # The default model of the CLI is the most expensive one; tests pin a cheaper one.
+    # Override with TEST_MODEL (for example TEST_MODEL=opus for a final, costly check).
+    model: str | None = field(default_factory=lambda: os.environ.get("TEST_MODEL", "sonnet"))
     max_turns: int = 10
     max_budget_usd: float = 0.50  # per turn
     timeout_s: int = 300

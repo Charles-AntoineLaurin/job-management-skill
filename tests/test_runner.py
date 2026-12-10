@@ -30,3 +30,15 @@ def test_connector_replacement_is_strict_and_excludes_resume_tool():
     allowed = cmd[cmd.index("--allowedTools") + 1]
     assert "mcp__indeed__search_jobs" in allowed and "get_resume" not in allowed
     assert "Bash" not in allowed
+
+
+def test_tests_use_a_cheaper_model_by_default(monkeypatch):
+    monkeypatch.delenv("TEST_MODEL", raising=False)
+    assert cfg().model == "sonnet"
+    cmd = build_command(cfg(), "go")
+    assert cmd[cmd.index("--model") + 1] == "sonnet"
+
+
+def test_model_can_be_overridden_from_the_environment(monkeypatch):
+    monkeypatch.setenv("TEST_MODEL", "opus")
+    assert cfg().model == "opus"
