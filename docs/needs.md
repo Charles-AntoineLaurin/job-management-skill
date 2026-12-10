@@ -12,7 +12,7 @@ Documents liés : `GLOSSARY.md`, `docs/adr/0001-agent-never-submits.md`, `docs/s
 | D2 | **Tout texte destiné à une plateforme est préparé pour que la personne le colle** (candidature, message d'introduction, titre et résumé LinkedIn, réponses de formulaire). Aucune action automatisée dans LinkedIn, Indeed ou un site carrières. |
 | D3 | **Le skill ne livre aucun gabarit de CV.** Il explique à l'agent qu'il en recevra un de l'utilisateur et qu'il doit en produire des copies sans modifier l'original. |
 | D4 | **Langue de travail : celle de l'utilisateur.** Les documents suivent la langue de l'offre ou du destinataire. Les fichiers `SKILL.md` sont rédigés en anglais ; la documentation du projet (`docs/`) en français. |
-| D5 | **Fonctionner sans connecteur par défaut** (fichiers locaux), et utiliser les connecteurs présents. Deux exceptions : un gabarit Google Docs exige le connecteur Google Drive/Docs ; la source d'offres Indeed de `job-discovery` exige le connecteur Indeed (D17). |
+| D5 | **Fonctionner sans connecteur par défaut** (fichiers locaux), et utiliser les connecteurs présents. Deux exceptions : un gabarit Google Docs exige le connecteur Google Drive/Docs ; `job-discovery` exige le connecteur Indeed (D17). |
 | D6 | **Skill de mise en place `job-setup`** : lancé une fois, pose les questions de base (langue, objectif, domaine, gabarit, dossier de travail). Inspiré de `setup-matt-pocock-skills`. |
 | D7 | **Entrevue de profil `profile-interview`** : rondes de questions, lecture des documents avant de demander, pas de réponse recommandée sur les faits. |
 | D8 | **Mémoire** : fichiers Markdown dans `memory/` du dossier de travail (D11), y compris `config.md`. Un skill n'a pas de stockage propre. Le chemin du dossier de travail est la seule valeur dans `userConfig`. |
@@ -23,8 +23,8 @@ Documents liés : `GLOSSARY.md`, `docs/adr/0001-agent-never-submits.md`, `docs/s
 | D13 | **Portée : uniquement les demandes liées à l'emploi.** Qui veut adapter le projet à autre chose le forke. |
 | D14 | **Un seul profil par dossier de travail.** Deux personnes, deux dossiers. |
 | D15 | **Vocabulaire** : *Demande*, *Cible* (voir `GLOSSARY.md`). |
-| D16 | **Version 1 = quatre skills** : `job-setup`, `profile-interview`, `cv-tailor`, `job-discovery`. Viennent ensuite, dans cet ordre : `cover-letter` (skill séparé), `outreach` (messages d'introduction), `linkedin-profile` (texte du profil). |
-| D17 | **`job-discovery` utilise le connecteur Indeed (MCP)** pour trouver les offres. Le skill se limite à donner à l'agent l'instruction de l'utiliser ; la configuration du connecteur est une condition d'utilisation de cette source. Jamais l'outil de lecture du CV du profil Indeed. Les points à vérifier sont dans `open-problems.md` (P1). |
+| D16 | **Version 1 = quatre skills** : `job-setup`, `profile-interview`, `cv-tailor`, `job-discovery`. Viennent ensuite, dans cet ordre : `cover-letter` (skill séparé), `outreach` (repérer des personnes dans une liste et rédiger les messages d'introduction), `linkedin-profile` (texte du profil). |
+| D17 | **`job-discovery` ne traite que les offres** : aller chercher les offres disponibles et lire leurs descriptions, avec le connecteur Indeed (MCP). Il ne découpe pas de listes de personnes. Le skill se limite à donner à l'agent l'instruction de l'utiliser ; la configuration du connecteur est une condition d'utilisation de cette source. Jamais l'outil de lecture du CV du profil Indeed. Les points à vérifier sont dans `open-problems.md` (P1). |
 | D18 | **Ordre de construction** : `profile-interview`, `cv-tailor`, `job-setup`, puis `job-discovery`. |
 | D19 | **Le CV est toujours généré depuis la base factuelle confirmée**, jamais en modifiant un CV existant. Seules les entrées confirmées sont utilisables. En mode planifié, un CV n'est produit que pour les cotes 1 et 2. |
 | D20 | **Le skill original est conservé comme référence** (`docs/reference/original-skill.md`) ; ses modules entrevue d'embauche, références, offre et démission sont hors de la version 1. |
@@ -46,12 +46,12 @@ Un ensemble de skills **génériques** pour les demandes liées à l'emploi (can
 
 ### CU2 : étudiante en recherche d'alternance
 1. Entrée : liste d'anciens étudiants avec leur rôle actuel, fournie par l'école.
-2. L'agent repère les personnes dont le rôle correspond aux intérêts (`job-discovery`, source « liste de personnes »).
-3. **La personne retrouve elle-même le profil LinkedIn** : l'agent n'y accède pas (D2). Il fournit nom, entreprise et rôle. *(Hypothèse déduite de D1 et D2, à confirmer.)*
+2. Plus tard : l'agent repère les personnes dont le rôle correspond aux intérêts et fournit nom, entreprise et rôle (`outreach`, pas `job-discovery`).
+3. **La personne retrouve elle-même le profil LinkedIn** : l'agent n'y accède pas (D2).
 4. Plus tard : l'agent rédige un message d'introduction que la personne colle (`outreach`).
 5. L'agent adapte le CV au secteur de la personne trouvée (`cv-tailor`) et le range dans son dossier.
 
-La version 1 ne sert donc le CU2 que partiellement (étapes 1, 2, 3 et 5). Il sert de test de généricité du noyau.
+La version 1 ne sert le CU2 que par `profile-interview` et `cv-tailor`. Le repérage des personnes arrive avec `outreach`, qui sert de test de généricité du noyau.
 
 ### Le noyau commun
 **source de cibles → évaluation → adaptation des documents → préparation pour la personne → suivi**
@@ -59,7 +59,7 @@ La version 1 ne sert donc le CU2 que partiellement (étapes 1, 2, 3 et 5). Il se
 | Brique | CU1 | CU2 |
 |---|---|---|
 | Base factuelle | oui | oui |
-| Source de cibles | offres (connecteur Indeed, liens collés) | liste de personnes |
+| Source de cibles | offres (`job-discovery`) | liste de personnes (`outreach`) |
 | Évaluation | cote 1/2/3 | correspondance avec les intérêts |
 | Adaptation de documents | CV (puis lettre) | CV |
 | Préparation | dossier prêt à soumettre | message prêt à coller (plus tard) |
@@ -91,7 +91,7 @@ Mécanisme vérifiable : chaque affirmation d'un document renvoie à une réalis
 | `job-setup` | par l'utilisateur | Configuration initiale | `setup-design.md` |
 | `profile-interview` | par l'utilisateur | Apprendre à connaître la personne, bâtir la base factuelle | `profile-interview-design.md` |
 | `cv-tailor` | par le modèle | CV adapté à une offre, à partir de la base confirmée | `cv-tailor-design.md` |
-| `job-discovery` | par l'utilisateur ou la tâche planifiée | Trouver des cibles, les coter, tenir la file d'attente | `job-discovery-design.md` |
+| `job-discovery` | par l'utilisateur ou la tâche planifiée | Chercher les offres, lire leurs descriptions, les coter, tenir la file d'attente | `job-discovery-design.md` |
 
 Les skills ayant un effet de bord (mise en place, découverte) ne se déclenchent pas seuls. Ceux qui aident (adaptation du CV) peuvent se déclencher seuls. Mêmes conventions que le repo de Matt Pocock (source américaine, lue directement, non recoupée) : `SKILL.md` courts, références dans des fichiers voisins.
 
@@ -122,8 +122,8 @@ dossier de travail/
 
 ## 7. Questions ouvertes
 
-1. Étape 3 du CU2 (la personne retrouve elle-même le profil LinkedIn) : confirmer.
-2. Format de la file d'attente et du suivi (Markdown local ou Google Sheets) : voir `job-discovery-design.md`.
+1. `cv-tailor` est conçu autour d'une offre ; pour le CU2, sa cible est un secteur ou une personne. À préciser avant de généraliser son entrée (lien avec D15, *Cible*).
+2. Nom exact et colonnes du fichier de file d'attente (format Markdown local, Google Sheets en option) : voir `job-discovery-design.md`.
 3. Jeu de gabarits et de profils fictifs de test (2 ou 3 gabarits de structures très différentes), versionnés à part de `memory/`.
 4. Problèmes ouverts à régler à l'implémentation : `docs/open-problems.md`.
 

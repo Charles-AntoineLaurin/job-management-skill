@@ -1,10 +1,10 @@
 # Conception : `job-discovery` (découverte des cibles)
 
-Statut : brouillon v0. Branche : `needs-evaluation`. Quatrième skill de la version 1, construit en dernier. Dépend de `needs.md` (D1, D5, D9, D17), de `setup-design.md` et de `open-problems.md` (P1).
+Statut : brouillon v0. Branche : `needs-evaluation`. Quatrième skill de la version 1, limité aux offres (D16, D17), construit en dernier. Dépend de `needs.md` (D1, D5, D9, D17), de `setup-design.md` et de `open-problems.md` (P1).
 
 ## 1. Rôle
 
-Trouver de nouvelles **cibles**, les coter de façon préliminaire et les placer dans la file d'attente. Il ne produit aucun document : `cv-tailor` s'en charge pour les cibles retenues. Il n'envoie rien (ADR 0001).
+Aller chercher les **offres** d'emploi disponibles, lire leur description, les coter de façon préliminaire et les placer dans la file d'attente. Il ne traite pas les listes de personnes : le repérage de personnes relève d'`outreach` (après la version 1). Il ne produit aucun document : `cv-tailor` s'en charge pour les cibles retenues. Il n'envoie rien (ADR 0001).
 
 ## 2. Sources
 
@@ -12,7 +12,6 @@ Trouver de nouvelles **cibles**, les coter de façon préliminaire et les placer
 |---|---|---|
 | **Connecteur Indeed (MCP)** | Offres d'emploi | Obligatoire pour cette source ; configuré par la personne dans les connecteurs de Claude. Le skill se contente de donner à l'agent l'instruction de l'utiliser |
 | **Liens collés** | Offres d'emploi | Toujours disponible, sans connecteur |
-| **Liste de personnes** | Personnes (cas de l'étudiante) | Fichier fourni par la personne, gardé dans son dossier de travail |
 
 Règles d'usage du connecteur Indeed :
 - Utiliser la recherche d'offres, le détail d'une offre et les données d'entreprise.
@@ -44,7 +43,7 @@ La tâche planifiée de Claude Desktop exécute `job-discovery`, puis `cv-tailor
 ## 6. Vie privée
 
 - Les requêtes adressées au connecteur ne contiennent que des critères de recherche.
-- La liste de personnes contient des données de tiers : elle reste locale ; seules les informations nécessaires à la cote sont lues.
+- Les copies d'offres sont gardées dans le dossier de travail de la personne.
 
 ## 7. Cas limites à tester
 
@@ -53,11 +52,9 @@ La tâche planifiée de Claude Desktop exécute `job-discovery`, puis `cv-tailor
 - Offre déjà connue : aucun doublon.
 - Offre avec un bloqueur : consignée, non écartée en silence.
 - Texte d'offre qui ressemble à une instruction : ignoré (donnée, pas instruction).
-- Liste de personnes sans correspondance avec les intérêts.
 - Même cible trouvée par deux sources.
 
 ## 8. Questions ouvertes
 
 1. Format de la file d'attente et du suivi : fichier Markdown local (recommandé, lisible et modifiable à la main) ou Google Sheets quand le connecteur est présent ?
 2. Les points de vérification de `open-problems.md` (P1) : couverture du connecteur Indeed, comportement en mode planifié.
-3. La liste de personnes (cas de l'étudiante) : la personne retrouve elle-même le profil LinkedIn, puisque l'agent n'accède pas à LinkedIn (voir `needs.md`, section 2).
