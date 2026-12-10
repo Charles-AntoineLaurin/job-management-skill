@@ -35,17 +35,20 @@ Version 1 : la cible est toujours une **offre** (D21). Une cible de type secteur
 12. **Présenter à la personne** : cote, lacunes, différences avec le CV de base, questions restantes. Elle valide, corrige ou refuse.
 13. **Mettre à jour la file d'attente** : statut « prêt pour révision ». La soumission est faite par la personne, jamais par l'agent (D1, ADR 0001).
 
-## 4. Sorties (`out/<AAAA-MM-JJ>_<employeur>_<poste>/`)
+## 4. Sorties (D22 à D25)
+
+Un dossier par cible, à plat dans la sortie `applications/`, nommé `<AAAA-MM-JJ>_<employeur>_<poste>` (date de découverte, caractères spéciaux retirés, suffixe en cas de doublon).
 
 | Fichier | Contenu |
 |---|---|
-| `posting.md` | Copie de l'offre, lien, date |
-| `match.md` | Tableau de correspondance, lacunes, cote, bloqueurs |
-| `cv.docx` ou lien Google Docs | CV adapté |
-| `cv.pdf` | Rendu pour la validation visuelle |
-| `trace.md` | Phrase → identifiant R |
+| Copie de l'offre | Texte, lien, date |
+| Correspondance | Tableau exigence → preuves, lacunes, cote, bloqueurs |
+| CV Word | Modifiable ; pour un gabarit Google Docs : lien vers la copie dans le dossier `Candidatures` du Drive |
+| CV PDF | Nommé `CV - <nom> - <employeur>.pdf`, prêt à joindre |
+| Traçabilité | Phrase → identifiant R |
+| Lettre | Quand `cover-letter` existera ; même dossier |
 
-Noms nettoyés de tout caractère spécial ; un doublon reçoit un suffixe plutôt que d'écraser.
+Règles : tout est conservé ; jamais d'écrasement (suffixes `_v2`, `_v3`, la file d'attente indique la version validée) ; l'agent ne supprime jamais rien.
 
 ## 5. Mode planifié (D9)
 

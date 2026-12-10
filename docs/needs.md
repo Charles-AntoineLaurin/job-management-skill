@@ -28,6 +28,10 @@ Documents liés : `GLOSSARY.md`, `docs/adr/0001-agent-never-submits.md`, `docs/s
 | D18 | **Ordre de construction** : `profile-interview`, `cv-tailor`, `job-setup`, puis `job-discovery`. |
 | D19 | **Le CV est toujours généré depuis la base factuelle confirmée**, jamais en modifiant un CV existant. Seules les entrées confirmées sont utilisables. En mode planifié, un CV n'est produit que pour les cotes 1 et 2. |
 | D21 | **`cv-tailor` n'accepte que des offres en version 1.** Une cible de type secteur ou personne (cas de l'étudiante) sera traitée avec `outreach`, sur un cas réel. |
+| D22 | **Rangement des livrables** : un dossier par cible, à plat dans `out/applications/`, nommé `<AAAA-MM-JJ>_<employeur>_<poste>` (date de découverte, caractères spéciaux retirés, suffixe en cas de doublon). Tout est conservé : copie de l'offre, correspondance, CV Word et PDF, traçabilité, lettre. Le PDF à envoyer s'appelle `CV - <nom> - <employeur>.pdf`. |
+| D23 | **Gabarit Google Docs** (seulement si la personne connecte Google Docs) : copie dans un dossier `Candidatures` du Drive, créé après accord de la personne pendant `job-setup` ; lien et export PDF conservés dans le dossier de la cible. |
+| D24 | **Jamais d'écrasement** : chaque nouvelle version d'un document garde un suffixe (`_v2`, `_v3`) ; la file d'attente indique la version validée. |
+| D25 | **L'agent ne supprime jamais rien.** Une offre fermée passe au statut « fermé » ; seule la personne supprime ou archive, manuellement. |
 | D20 | **Le skill original est conservé comme référence** (`docs/reference/original-skill.md`) ; ses modules entrevue d'embauche, références, offre et démission sont hors de la version 1. |
 
 ## 1. Objectif

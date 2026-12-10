@@ -29,6 +29,8 @@
 3. API Adzuna, si le Canada et la France sont couverts.
 4. Agent de navigation (H Company) : seulement après lecture complète de leurs conditions et avec une décision explicite de la personne sur le risque de compte restreint.
 
+**Note du 2026-12-10 :** le propriétaire du projet a connecté le connecteur Indeed à son compte et indique qu'il fonctionne, d'après lui. Non vérifié depuis cette session (le connecteur n'y était pas visible).
+
 **À vérifier au moment de l'implémentation :**
 - [ ] Disponibilité du connecteur Indeed pour ce compte et ce pays ; ce qu'il envoie et reçoit ; effet de l'outil « lecture du CV du profil » sur la vie privée.
 - [ ] Adzuna : le Canada et la France sont-ils couverts avec une clé gratuite ?
