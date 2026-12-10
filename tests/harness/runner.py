@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import os
 import subprocess
+import sys
 import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -37,6 +38,8 @@ class RunConfig:
     max_budget_usd: float = 0.50  # per turn
     timeout_s: int = 300
     extra_args: tuple[str, ...] = ()
+    # `python3` in the agent's shell must be the interpreter that has python-docx and pypdf.
+    python_bin: Path = field(default_factory=lambda: Path(sys.executable).parent)
 
 
 @dataclass
@@ -109,7 +112,8 @@ def run_turn(cfg: RunConfig, prompt: str, *, session_id: str | None = None,
              resume: str | None = None) -> Transcript:
     proc = subprocess.run(
         build_command(cfg, prompt, session_id=session_id, resume=resume),
-        cwd=cfg.workspace, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+        cwd=cfg.workspace, stdin=subprocess.DEVNULL,
+        env={**os.environ, "PATH": f"{cfg.python_bin}{os.pathsep}{os.environ.get('PATH', '')}"}, capture_output=True, text=True,
         timeout=cfg.timeout_s,
     )
     transcript = parse_stream(proc.stdout.splitlines())
