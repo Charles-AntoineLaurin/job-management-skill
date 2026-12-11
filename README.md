@@ -4,6 +4,17 @@ This project is composed of different skills meant to automate job applications,
 
 The agent prepares; the person submits. See `GLOSSARY.md` for the vocabulary and `docs/needs.md` for the decisions.
 
+## Skills
+
+| Skill | What it does |
+|---|---|
+| `job-setup` | One-time configuration: language, goals, field, CV template, workspace |
+| `profile-interview` | Builds the fact base about the person by conversation |
+| `cv-tailor` | Tailors a CV to a posting from confirmed facts, with a trace of every line |
+| `job-discovery` | Finds postings through the Indeed connector, scores them, keeps the queue |
+
+Typical order: setup, profile interview, then discovery and tailoring.
+
 ## Requirements for the skills
 
 The CV skill runs small Python scripts: `python3` with `python-docx` (`python3 -m pip install python-docx`), `pypdf` is optional. LibreOffice is needed to render PDFs and check the page count; without it the CV is delivered as a Word file and the person is told the layout was not checked.

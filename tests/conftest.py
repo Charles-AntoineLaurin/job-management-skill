@@ -46,3 +46,21 @@ def load_script(skill: str, name: str):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+@pytest.fixture
+def fake_indeed_with(tmp_path):
+    """Like ``fake_indeed``, but with only some of the postings: ``make(["p-001", "p-004"])``."""
+    def make(ids=None):
+        postings = json.loads((FIXTURES / "postings" / "postings.json").read_text(encoding="utf-8"))
+        if ids is not None:
+            postings = [p for p in postings if p["id"] in ids]
+        subset = tmp_path / "postings_subset.json"
+        subset.write_text(json.dumps(postings), encoding="utf-8")
+        log = tmp_path / "indeed_calls_subset.jsonl"
+        config = tmp_path / "mcp_subset.json"
+        config.write_text(json.dumps({"mcpServers": {"indeed": {
+            "command": sys.executable, "args": [str(FAKE_SERVER)],
+            "env": {"FAKE_INDEED_POSTINGS": str(subset), "FAKE_INDEED_LOG": str(log)}}}}), encoding="utf-8")
+        return config, log
+    return make
