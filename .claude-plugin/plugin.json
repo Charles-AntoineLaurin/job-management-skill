@@ -1,0 +1,14 @@
+{
+  "name": "job-management",
+  "version": "0.1.0",
+  "description": "Skills that prepare job-related requests: profile interview, CV tailoring, job discovery and setup. The agent prepares; the person submits.",
+  "license": "MIT",
+  "userConfig": {
+    "workspace_dir": {
+      "type": "directory",
+      "title": "Workspace folder",
+      "description": "Folder where your memory (profile, templates) and generated files are stored. One person per folder. Keep it out of any git repository you publish.",
+      "required": true
+    }
+  }
+}
