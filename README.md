@@ -13,6 +13,7 @@ The agent prepares; the person submits. See `GLOSSARY.md` for the vocabulary and
 | `cv-tailor` | Tailors a CV to a posting from confirmed facts, with a trace of every line |
 | `job-discovery` | Finds postings through the Indeed connector, scores them, keeps the queue |
 | `cover-letter` | Writes a short cover letter from confirmed facts and the person's own motivation |
+| `linkedin-profile` | Prepares LinkedIn profile text to paste (headline, About, experiences, skills); never opens LinkedIn |
 
 Typical order: setup, profile interview, then discovery and tailoring; a cover letter on request.
 

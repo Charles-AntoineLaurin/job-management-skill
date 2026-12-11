@@ -38,6 +38,12 @@ Documents liés : `GLOSSARY.md`, `docs/adr/0001-agent-never-submits.md`, `docs/s
 | D29 | **Forme : une page, trois courts paragraphes au plus, environ 250 mots, sans formules toutes faites.** Accroche et motivation, deux réalisations les plus pertinentes, conclusion. |
 | D30 | **La lettre exige le dossier de la cible** (`posting.md` et `match.md` de `cv-tailor`). Sinon, le skill renvoie vers l'adaptation du CV. |
 | D31 | **Déclenchement par le modèle possible, mais seulement** quand la personne parle de lettre ou que `match.md` indique que l'offre en demande une. |
+| D32 | **`linkedin-profile` : skill séparé, quatre sections de texte** : le titre, le « À propos », une description par expérience (jusqu'à trois puces de réalisations) et la liste des compétences. La formation et les certifications sont recopiées de la base sans texte rédigé. |
+| D33 | **Résultat : un fichier Markdown dans `out/linkedin/`**, un bloc par section à copier-coller, avec le nombre de caractères. Jamais d'écrasement (suffixes de version). Ni Word ni PDF. |
+| D34 | **Profil existant** : la personne colle son texte actuel (ou fournit l'export officiel de ses données LinkedIn) ; le skill le compare à la base, propose une version mise à jour et liste les changements. Une affirmation du profil actuel absente de la base confirmée est signalée, jamais recopiée en silence. **L'agent ne va jamais lire le profil sur LinkedIn.** |
+| D35 | **Le positionnement vient de la personne** : une ou deux questions, réponses enregistrées avec la date ; sans réponse, aucun énoncé de positionnement. Ton selon `voice.md`, langue de la configuration (une seconde version sur demande). |
+| D36 | **Exclusions** : jamais de coordonnées, rien de « à ne jamais enregistrer », aucun nom de tiers, aucun chiffre absent de la base ; les entrées « à confirmer » ne sont pas utilisées. |
+| D37 | **Déclenchement par le modèle possible** quand la personne parle de son profil LinkedIn ; pas de mode sans personne. Les limites de longueur des champs sont vérifiées dans la documentation officielle avant d'être écrites. |
 | D20 | **Le skill original est conservé comme référence** (`docs/reference/original-skill.md`) ; ses modules entrevue d'embauche, références, offre et démission sont hors de la version 1. |
 
 ## 1. Objectif
