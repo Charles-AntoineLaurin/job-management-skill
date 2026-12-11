@@ -32,6 +32,12 @@ Documents liés : `GLOSSARY.md`, `docs/adr/0001-agent-never-submits.md`, `docs/s
 | D23 | **Gabarit Google Docs** (seulement si la personne connecte Google Docs) : copie dans un dossier `Candidatures` du Drive, créé après accord de la personne pendant `job-setup` ; lien et export PDF conservés dans le dossier de la cible. |
 | D24 | **Jamais d'écrasement** : chaque nouvelle version d'un document garde un suffixe (`_v2`, `_v3`) ; la file d'attente indique la version validée. |
 | D25 | **L'agent ne supprime jamais rien.** Une offre fermée passe au statut « fermé » ; seule la personne supprime ou archive, manuellement. |
+| D26 | **`cover-letter` : skill séparé, sans gabarit.** Il génère un Word simple (bloc expéditeur tiré de l'identité, date, destinataire, corps, signature) et un PDF. Un gabarit de lettre pourra s'ajouter plus tard. |
+| D27 | **La motivation vient de la personne.** Le skill lui demande en une ou deux questions pourquoi cet employeur et ce poste ; sa réponse est enregistrée dans le dossier de la cible et le paragraphe correspondant est tracé comme « dit par la personne ». Les faits restent tracés à la base confirmée. |
+| D28 | **Pas de lettre en mode sans personne.** La tâche planifiée prépare seulement les CV ; la lettre se fait à la demande, une offre à la fois. |
+| D29 | **Forme : une page, trois courts paragraphes au plus, environ 250 mots, sans formules toutes faites.** Accroche et motivation, deux réalisations les plus pertinentes, conclusion. |
+| D30 | **La lettre exige le dossier de la cible** (`posting.md` et `match.md` de `cv-tailor`). Sinon, le skill renvoie vers l'adaptation du CV. |
+| D31 | **Déclenchement par le modèle possible, mais seulement** quand la personne parle de lettre ou que `match.md` indique que l'offre en demande une. |
 | D20 | **Le skill original est conservé comme référence** (`docs/reference/original-skill.md`) ; ses modules entrevue d'embauche, références, offre et démission sont hors de la version 1. |
 
 ## 1. Objectif
