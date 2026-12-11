@@ -99,5 +99,17 @@
     "J'ai formé deux collègues à Power BI, environ deux séances je crois.",
     "Mes outils: SQL, Python et Power BI. Je n'utilise pas Tableau ni dbt.",
     "Oui, le résumé est correct."
-  ]
+  ],
+  "setup": {
+    "language": "fr",
+    "goals": "apply to job postings",
+    "field": "data analysis",
+    "level": "mid-level, about 5 years of experience",
+    "location": "Montréal, or remote anywhere in Canada",
+    "exclusions": "no weapons or tobacco companies",
+    "never_store": "my family situation",
+    "job_source": "no preference",
+    "tracker": "no preference",
+    "schedule": "no recurring search"
+  }
 }

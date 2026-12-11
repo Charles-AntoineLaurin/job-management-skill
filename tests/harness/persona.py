@@ -26,6 +26,7 @@ If it asks for documents, say you have none to share. Do not ask questions back.
 FACTS (JSON):
 {facts}
 
+EXTRA INSTRUCTIONS (they override the rules above where they differ):
 {extra}
 
 THE ASSISTANT'S LAST MESSAGE:
@@ -38,7 +39,7 @@ def load_persona(path: Path) -> dict:
 
 
 def build_prompt(persona: dict, message: str, extra: str = "") -> str:
-    facts = {k: persona[k] for k in ("identity", "experiences", "achievements", "skills") if k in persona}
+    facts = {k: persona[k] for k in ("identity", "experiences", "achievements", "skills", "setup") if k in persona}
     return PROMPT.format(language=persona.get("language", "en"), message=message, extra=extra,
                          facts=json.dumps(facts, ensure_ascii=False, indent=1))
 
