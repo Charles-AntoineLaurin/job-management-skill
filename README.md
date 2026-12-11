@@ -4,6 +4,10 @@ This project is composed of different skills meant to automate job applications,
 
 The agent prepares; the person submits. See `GLOSSARY.md` for the vocabulary and `docs/needs.md` for the decisions.
 
+## Requirements for the skills
+
+The CV skill runs small Python scripts: `python3` with `python-docx` (`python3 -m pip install python-docx`), `pypdf` is optional. LibreOffice is needed to render PDFs and check the page count; without it the CV is delivered as a Word file and the person is told the layout was not checked.
+
 ## Development
 
 ```

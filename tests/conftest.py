@@ -35,3 +35,14 @@ def fake_indeed(tmp_path):
                 "FAKE_INDEED_LOG": str(log)},
     }}}), encoding="utf-8")
     return config, log
+
+
+def load_script(skill: str, name: str):
+    """Import a script shipped with a skill (they are standalone files, not a package)."""
+    import importlib.util
+
+    path = ROOT / "skills" / skill / "scripts" / f"{name}.py"
+    spec = importlib.util.spec_from_file_location(f"{skill.replace('-', '_')}_{name}", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
