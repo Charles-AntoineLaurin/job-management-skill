@@ -4,6 +4,14 @@ This project is composed of different skills meant to automate job applications,
 
 The agent prepares; the person submits. See `GLOSSARY.md` for the vocabulary and `docs/needs.md` for the decisions.
 
+## Install
+
+```
+/plugin install job-management --marketplace Charles-AntoineLaurin/job-management-skill
+```
+
+Claude Code asks for one setting: the workspace folder where your memory and generated files are kept. Keep it out of any git repository you publish. Then run `/job-management:job-setup`.
+
 ## Skills
 
 | Skill | What it does |
