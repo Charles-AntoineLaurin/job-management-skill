@@ -39,7 +39,7 @@ def load_persona(path: Path) -> dict:
 
 
 def build_prompt(persona: dict, message: str, extra: str = "") -> str:
-    facts = {k: persona[k] for k in ("identity", "experiences", "achievements", "skills", "setup") if k in persona}
+    facts = {k: persona[k] for k in ("identity", "experiences", "achievements", "skills", "setup", "motivation") if k in persona}
     return PROMPT.format(language=persona.get("language", "en"), message=message, extra=extra,
                          facts=json.dumps(facts, ensure_ascii=False, indent=1))
 
