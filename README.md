@@ -12,8 +12,9 @@ The agent prepares; the person submits. See `GLOSSARY.md` for the vocabulary and
 | `profile-interview` | Builds the fact base about the person by conversation |
 | `cv-tailor` | Tailors a CV to a posting from confirmed facts, with a trace of every line |
 | `job-discovery` | Finds postings through the Indeed connector, scores them, keeps the queue |
+| `cover-letter` | Writes a short cover letter from confirmed facts and the person's own motivation |
 
-Typical order: setup, profile interview, then discovery and tailoring.
+Typical order: setup, profile interview, then discovery and tailoring; a cover letter on request.
 
 ## Requirements for the skills
 
