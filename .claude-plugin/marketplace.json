@@ -1,0 +1,14 @@
+{
+  "name": "job-management-skill",
+  "description": "Marketplace for the job-management plugin.",
+  "owner": {
+    "name": "Charles-AntoineLaurin"
+  },
+  "plugins": [
+    {
+      "name": "job-management",
+      "source": "./",
+      "description": "Skills that prepare job-related requests: profile interview, CV tailoring, cover letters, LinkedIn profile text and job discovery. The agent prepares; the person submits."
+    }
+  ]
+}
